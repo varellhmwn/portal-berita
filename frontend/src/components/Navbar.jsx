@@ -7,7 +7,7 @@ import ThemeToggle from './ThemeToggle';
 
 function Navbar() {
   const { user, logout } = useAuth();
-  const categories = ['News', 'Politik', 'Edukasi', 'Olahraga', 'Lifestyle', 'Properti', 'Travel'];
+  const categories = ['Beranda', 'Politik', 'Edukasi', 'Olahraga', 'Lifestyle', 'Properti', 'Travel'];
   const location = useLocation();
   const navigate = useNavigate(); // Hook untuk navigasi
 
@@ -40,7 +40,6 @@ function Navbar() {
           </div>
 
           {/* Search Bar & Auth Buttons */}
-          {/* Bungkus dengan form dan hubungkan dengan state & handler */}
           <form onSubmit={handleSearchSubmit} className="flex items-center mt-4 md:mt-0">
             <div className="relative text-gray-600">
               <input
@@ -85,7 +84,7 @@ function Navbar() {
         {/* Navigation Links dengan highlight */}
         <div className="flex flex-wrap justify-center items-center mt-3 border-t pt-2">
            {categories.map(category => {
-            const isNewsHomeLink = category === 'News';
+            const isNewsHomeLink = category === 'Beranda';
             const linkPath = isNewsHomeLink ? '/' : `/category/${category.toLowerCase()}`;
             const isActive = isNewsHomeLink ? location.pathname === '/' : activeCategory === category.toLowerCase();
 

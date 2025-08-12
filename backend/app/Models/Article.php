@@ -11,20 +11,54 @@ class Article extends Model
 
     protected $fillable = [
         'title',
-        'category',
         'content',
-        'image_url', 
-        'image_path',
-        'user_id',
+        'image_url',
+        'category',
         'is_published',
-        'published_at'
+        'view_count',
+        'author_id',
     ];
 
-    /**
-     * Relasi ke model User (penulis artikel)
-     */
+    protected $casts = [
+        'is_published' => 'boolean',
+        'view_count' => 'integer',
+        'published_at' => 'datetime',
+    ];
+
     public function author()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Increment the view count for this article
+     */
+    public function incrementViewCount()
+    {
+        $this->increment('view_count');
+        return $this->fresh();
+    }
+
+    /**
+     * Get formatted view count
+     */
+    public function getFormattedViewCountAttribute()
+    {
+        if ($this->view_count >= 1000000) {
+            return round($this->view_count / 1000000, 1) . 'M';
+        } elseif ($this->view_count >= 1000) {
+            return round($this->view_count / 1000, 1) . 'k';
+        }
+        return $this->view_count;
     }
 }

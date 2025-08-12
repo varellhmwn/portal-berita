@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // ID penulis (Content Manager)
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->text('content');
-            $table->string('image_path')->nullable(); // Path untuk gambar
-            $table->boolean('is_published')->default(false); // Status untuk review [cite: 26]
-            $table->timestamp('published_at')->nullable(); // Tanggal publikasi
+            $table->string('image_path')->nullable();
+            $table->boolean('is_published')->default(false);
+            $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });
     }
