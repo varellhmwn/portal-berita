@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { FaUsers, FaUserEdit, FaUserTimes, FaUserShield, FaSearch, FaDownload } from 'react-icons/fa';
 import apiClient from '../api/axiosConfig';
+import { useAuth } from '../context/AuthContext';
 
 const AdminUserManagement = () => {
+    const { user } = useAuth();
     const [users, setUsers] = useState([]);
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -34,7 +36,13 @@ const AdminUserManagement = () => {
             setUsers(response.data.data || response.data);
         } catch (error) {
             console.error('Error fetching users:', error);
-            setError('Gagal memuat data users');
+            if (error.response?.status === 403) {
+                setError('Akses ditolak. Pastikan Anda login sebagai admin.');
+            } else if (error.response?.status === 401) {
+                setError('Token tidak valid. Silakan login ulang.');
+            } else {
+                setError('Gagal memuat data users. Periksa koneksi atau login status.');
+            }
         } finally {
             setLoading(false);
         }
@@ -46,6 +54,11 @@ const AdminUserManagement = () => {
             setStats(response.data.stats);
         } catch (error) {
             console.error('Error fetching user stats:', error);
+            if (error.response?.status === 403) {
+                console.error('Access denied. Please login as admin.');
+            } else if (error.response?.status === 401) {
+                console.error('Invalid token. Please login again.');
+            }
         }
     };
 
@@ -142,6 +155,19 @@ const AdminUserManagement = () => {
 
     return (
         <div className="space-y-6">
+            {/* User Status Info */}
+            {user && (
+                <div className="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded">
+                    <p><strong>Login sebagai:</strong> {user.name} ({user.email})</p>
+                    <p><strong>Role:</strong> {user.role}</p>
+                    {user.role !== 'admin' && (
+                        <p className="text-red-600 mt-2">
+                            ⚠️ Anda perlu login sebagai admin untuk mengakses fitur ini.
+                        </p>
+                    )}
+                </div>
+            )}
+            
             {error && (
                 <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
                     {error}

@@ -11,6 +11,7 @@ import CategoryPage from './pages/CategoryPage';
 import SearchPage from './pages/SearchPage';
 import { ThemeProvider } from './context/ThemeContext';
 import EditArticlePage from './pages/EditArticlePage';
+import ThemeDemoPage from './pages/ThemeDemoPage';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/articles/:id" element={<ArticleDetailPage />} />
+            <Route path="/theme-demo" element={<ThemeDemoPage />} />
 
             {/* Rute yang Dilindungi (Hanya untuk Admin) */}
             <Route

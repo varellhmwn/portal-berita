@@ -54,12 +54,12 @@ function HomePage() {
     const SkeletonLoader = () => (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[...Array(6)].map((_, i) => (
-                <div key={i} className="bg-white rounded-3xl shadow-xl animate-pulse overflow-hidden">
-                    <div className="w-full h-52 bg-gradient-to-br from-slate-200 to-slate-300"></div>
+                <div key={i} className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl dark:shadow-gray-900/50 animate-pulse overflow-hidden">
+                    <div className="w-full h-52 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-gray-700 dark:to-gray-600"></div>
                     <div className="p-6 space-y-4">
-                        <div className="w-1/3 h-5 bg-slate-200 rounded-full"></div>
-                        <div className="w-full h-6 bg-slate-200 rounded"></div>
-                        <div className="w-3/4 h-4 bg-slate-200 rounded"></div>
+                        <div className="w-1/3 h-5 bg-slate-200 dark:bg-gray-700 rounded-full"></div>
+                        <div className="w-full h-6 bg-slate-200 dark:bg-gray-700 rounded"></div>
+                        <div className="w-3/4 h-4 bg-slate-200 dark:bg-gray-700 rounded"></div>
                     </div>
                 </div>
             ))}
@@ -295,7 +295,7 @@ function HomePage() {
     };
 
     const ArticleCard = ({ article, isCompact = false }) => (
-        <div className={`bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out flex flex-col overflow-hidden group ${
+        <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/50 hover:shadow-2xl dark:hover:shadow-gray-900/70 transition-all duration-300 ease-in-out flex flex-col overflow-hidden group ${
             isCompact ? 'h-32' : 'h-full'
         }`}>
             <Link to={`/articles/${article.id}`} className="block">
@@ -322,27 +322,27 @@ function HomePage() {
                 </div>
                 
                 <Link to={`/articles/${article.id}`} className="block flex-grow">
-                    <h3 className={`font-bold text-slate-900 leading-snug group-hover:text-teal-600 transition-colors duration-300 ${
+                    <h3 className={`font-bold text-slate-900 dark:text-gray-100 leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-300 ${
                         isCompact ? 'text-sm line-clamp-2' : 'text-xl line-clamp-3'
                     }`}>
                         {article.title}
                     </h3>
                     
                     {!isCompact && (
-                        <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">
+                        <p className="mt-2 text-sm text-slate-600 dark:text-gray-300 leading-relaxed line-clamp-3">
                             {article.content.substring(0, 120)}...
                         </p>
                     )}
                 </Link>
                 
                 {!isCompact && (
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center">
+                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-gray-700 flex items-center">
                         <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
                             {(article.author?.name || 'TR').charAt(0).toUpperCase()}
                         </div>
                         <div className="ml-3">
-                            <p className="text-sm font-semibold text-slate-800">{article.author?.name || 'Tim Redaksi'}</p>
-                            <p className="text-xs text-slate-500 flex items-center gap-1">
+                            <p className="text-sm font-semibold text-slate-800 dark:text-gray-200">{article.author?.name || 'Tim Redaksi'}</p>
+                            <p className="text-xs text-slate-500 dark:text-gray-400 flex items-center gap-1">
                                 📅 {new Date(article.published_at || article.created_at).toLocaleDateString("id-ID", { 
                                     day: 'numeric', 
                                     month: 'short',
@@ -359,8 +359,8 @@ function HomePage() {
     const CategorySection = () => (
         <div className="mb-16">
             <div className="text-center mb-12">
-                <h2 className="text-4xl font-black text-slate-900 mb-4">Kategori Berita</h2>
-                <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                <h2 className="text-4xl font-black text-slate-900 dark:text-white mb-4">Kategori Berita</h2>
+                <p className="text-lg text-slate-600 dark:text-gray-300 max-w-2xl mx-auto">
                     Temukan berita terbaru sesuai kategori yang Anda minati
                 </p>
             </div>
@@ -372,11 +372,11 @@ function HomePage() {
                         to={`/category/${category.toLowerCase()}`}
                         className="group"
                     >
-                        <div className="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border-2 border-transparent hover:border-teal-200">
+                        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center shadow-lg dark:shadow-gray-900/50 hover:shadow-xl dark:hover:shadow-gray-900/70 transition-all duration-300 hover:scale-105 border-2 border-transparent hover:border-teal-200 dark:hover:border-teal-600">
                             <div className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">
                                 {categoryIcons[category]}
                             </div>
-                            <h3 className="font-bold text-slate-800 group-hover:text-teal-600 transition-colors">
+                            <h3 className="font-bold text-slate-800 dark:text-gray-200 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                                 {category}
                             </h3>
                         </div>
@@ -387,7 +387,7 @@ function HomePage() {
     );
 
     return (
-        <div className="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen font-sans flex flex-col">
+        <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 min-h-screen font-sans flex flex-col transition-colors duration-300">
             <Navbar />
             
             <main className="flex-grow container mx-auto px-4 md:px-6 py-10">
@@ -404,16 +404,16 @@ function HomePage() {
                     <div className="lg:col-span-8">
                         <div className="flex items-center justify-between mb-8">
                             <div>
-                                <h2 className="text-3xl font-black text-slate-900 mb-2">
+                                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-2">
                                     {currentPage > 1 ? `Berita Terbaru - Halaman ${currentPage}` : 'Berita Terbaru'}
                                 </h2>
-                                <p className="text-slate-600">
+                                <p className="text-slate-600 dark:text-gray-300">
                                     {currentPage === 1 ? 'Dapatkan informasi terkini dan terpercaya' : `Halaman ${currentPage} dari berita terbaru`}
                                 </p>
                             </div>
                             
                             {currentPage === 1 && (
-                                <div className="flex items-center gap-2 text-teal-600 font-semibold">
+                                <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold">
                                     📰 Semua Berita
                                 </div>
                             )}
@@ -431,8 +431,8 @@ function HomePage() {
                                     ) : (
                                         <div className="col-span-full text-center py-16">
                                             <div className="text-6xl mb-4">📰</div>
-                                            <h3 className="text-2xl font-bold text-slate-700 mb-2">Tidak ada artikel ditemukan</h3>
-                                            <p className="text-slate-500">Coba ubah filter atau kembali nanti</p>
+                                            <h3 className="text-2xl font-bold text-slate-700 dark:text-gray-300 mb-2">Tidak ada artikel ditemukan</h3>
+                                            <p className="text-slate-500 dark:text-gray-400">Coba ubah filter atau kembali nanti</p>
                                         </div>
                                     )}
                                 </div>
@@ -451,39 +451,39 @@ function HomePage() {
                         <div className="sticky top-24">
                             <TrendingSidebar />
                             
-                            <div className="mt-8 bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+                            <div className="mt-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/50 p-6 border border-slate-100 dark:border-gray-700">
                                 <div className="flex items-center gap-3 mb-6">
                                     <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center">
                                         <span className="text-white text-lg">📰</span>
                                     </div>
                                     <div>
-                                        <h3 className="text-xl font-bold text-slate-800">Berita Lainnya</h3>
-                                        <p className="text-sm text-slate-500">Artikel menarik lainnya untuk dibaca</p>
+                                        <h3 className="text-xl font-bold text-slate-800 dark:text-white">Berita Lainnya</h3>
+                                        <p className="text-sm text-slate-500 dark:text-gray-400">Artikel menarik lainnya untuk dibaca</p>
                                     </div>
                                 </div>
                                 
                                 <div className="space-y-4">
                                     {articles.slice(0, 4).map((article, index) => (
                                         <div key={article.id} className="group">
-                                            <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-all duration-300 border border-transparent hover:border-slate-200">
+                                            <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-gray-700 transition-all duration-300 border border-transparent hover:border-slate-200 dark:hover:border-gray-600">
                                                 {/* Number Badge */}
-                                                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full flex items-center justify-center text-slate-600 font-bold text-sm group-hover:from-teal-100 group-hover:to-teal-200 group-hover:text-teal-700 transition-all duration-300">
+                                                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-gray-700 dark:to-gray-600 rounded-full flex items-center justify-center text-slate-600 dark:text-gray-300 font-bold text-sm group-hover:from-teal-100 group-hover:to-teal-200 dark:group-hover:from-teal-600 dark:group-hover:to-teal-500 group-hover:text-teal-700 dark:group-hover:text-teal-200 transition-all duration-300">
                                                     {index + 1}
                                                 </div>
                                                 
                                                 {/* Article Info */}
                                                 <div className="flex-1 min-w-0">
                                                     <Link to={`/articles/${article.id}`} className="block">
-                                                        <h4 className="font-semibold text-slate-800 text-sm leading-tight line-clamp-2 group-hover:text-teal-600 transition-colors duration-300">
+                                                        <h4 className="font-semibold text-slate-800 dark:text-gray-200 text-sm leading-tight line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-300">
                                                             {article.title}
                                                         </h4>
                                                         
                                                         {/* Category & Meta */}
                                                         <div className="flex items-center gap-2 mt-2">
-                                                            <span className={`text-xs font-medium px-2 py-1 rounded-full ${categoryColors[article.category] || 'bg-slate-100 text-slate-600'}`}>
+                                                            <span className={`text-xs font-medium px-2 py-1 rounded-full ${categoryColors[article.category] || 'bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-gray-300'}`}>
                                                                 {categoryIcons[article.category]} {article.category}
                                                             </span>
-                                                            <span className="text-xs text-slate-400 flex items-center gap-1">
+                                                            <span className="text-xs text-slate-400 dark:text-gray-400 flex items-center gap-1">
                                                                 📅 {new Date(article.published_at || article.created_at).toLocaleDateString("id-ID", { 
                                                                     day: 'numeric', 
                                                                     month: 'short'
@@ -503,17 +503,17 @@ function HomePage() {
                                             
                                             {/* Separator */}
                                             {index < 3 && (
-                                                <div className="mx-3 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                                                <div className="mx-3 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-gray-600 to-transparent"></div>
                                             )}
                                         </div>
                                     ))}
                                 </div>
                                 
                                 {/* View All Button */}
-                                <div className="mt-6 pt-4 border-t border-slate-100">
+                                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-gray-700">
                                     <Link 
                                         to="/articles" 
-                                        className="block w-full text-center py-3 px-4 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-teal-100 hover:to-teal-200 text-slate-700 hover:text-teal-700 font-medium rounded-xl transition-all duration-300 border border-slate-200 hover:border-teal-200 group"
+                                        className="block w-full text-center py-3 px-4 bg-gradient-to-r from-slate-100 to-slate-200 dark:from-gray-700 dark:to-gray-600 hover:from-teal-100 hover:to-teal-200 dark:hover:from-teal-600 dark:hover:to-teal-500 text-slate-700 dark:text-gray-200 hover:text-teal-700 dark:hover:text-teal-200 font-medium rounded-xl transition-all duration-300 border border-slate-200 dark:border-gray-600 hover:border-teal-200 dark:hover:border-teal-500 group"
                                     >
                                         <span className="flex items-center justify-center gap-2">
                                             Lihat Semua Berita

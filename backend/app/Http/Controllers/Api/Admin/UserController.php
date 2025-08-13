@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -16,24 +17,32 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $query = User::withCount(['articles', 'comments']);
+        try {
+            $query = User::withCount(['articles', 'comments']);
 
-        // Filter berdasarkan role
-        if ($request->has('role')) {
-            $query->where('role', $request->role);
+            // Filter berdasarkan role
+            if ($request->has('role')) {
+                $query->where('role', $request->role);
+            }
+
+            // Search berdasarkan nama atau email
+            if ($request->has('search')) {
+                $query->where(function ($q) use ($request) {
+                    $q->where('name', 'like', '%' . $request->search . '%')
+                      ->orWhere('email', 'like', '%' . $request->search . '%');
+                });
+            }
+
+            $users = $query->latest()->paginate(15);
+
+            return response()->json($users);
+        } catch (\Exception $e) {
+            Log::error('Error in UserController@index: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'Terjadi kesalahan saat mengambil data users',
+                'error' => $e->getMessage()
+            ], 500);
         }
-
-        // Search berdasarkan nama atau email
-        if ($request->has('search')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
-            });
-        }
-
-        $users = $query->latest()->paginate(15);
-
-        return response()->json($users);
     }
 
     /**
@@ -160,45 +169,56 @@ class UserController extends Controller
      */
     public function stats()
     {
-        $stats = [
-            'total_users' => User::count(),
-            'admin_users' => User::where('role', 'admin')->count(),
-            'regular_users' => User::where('role', 'user')->count(),
-            'users_today' => User::whereDate('created_at', today())->count(),
-            'users_this_week' => User::whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
-            'users_this_month' => User::whereMonth('created_at', now()->month)->count(),
-        ];
+        try {
+            $stats = [
+                'total_users' => User::count(),
+                'admin_users' => User::where('role', 'admin')->count(),
+                'regular_users' => User::where('role', 'user')->count(),
+                'users_today' => User::whereDate('created_at', today())->count(),
+                'users_this_week' => User::whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
+                'users_this_month' => User::whereMonth('created_at', now()->month)->count(),
+            ];
 
-        // User registrations per month (6 months)
-        $monthlyRegistrations = User::select(
-            DB::raw('MONTH(created_at) as month'),
-            DB::raw('YEAR(created_at) as year'),
-            DB::raw('count(*) as total')
-        )
-            ->where('created_at', '>=', now()->subMonths(6))
-            ->groupBy('year', 'month')
-            ->orderBy('year', 'desc')
-            ->orderBy('month', 'desc')
-            ->get();
+            // User registrations per month (6 months) - Simplified for SQLite compatibility
+            $monthlyRegistrations = collect();
+            for ($i = 5; $i >= 0; $i--) {
+                $date = now()->subMonths($i);
+                $count = User::whereYear('created_at', $date->year)
+                            ->whereMonth('created_at', $date->month)
+                            ->count();
+                
+                $monthlyRegistrations->push([
+                    'month' => $date->month,
+                    'year' => $date->year,
+                    'total' => $count
+                ]);
+            }
 
-        // Top users by article count
-        $topWriters = User::withCount('articles')
-            ->orderBy('articles_count', 'desc')
-            ->take(5)
-            ->get();
+            // Top users by article count
+            $topWriters = User::withCount('articles')
+                ->orderBy('articles_count', 'desc')
+                ->take(5)
+                ->get();
 
-        // Top users by comment count
-        $topCommenters = User::withCount('comments')
-            ->orderBy('comments_count', 'desc')
-            ->take(5)
-            ->get();
+            // Top users by comment count
+            $topCommenters = User::withCount('comments')
+                ->orderBy('comments_count', 'desc')
+                ->take(5)
+                ->get();
 
-        return response()->json([
-            'stats' => $stats,
-            'monthlyRegistrations' => $monthlyRegistrations,
-            'topWriters' => $topWriters,
-            'topCommenters' => $topCommenters,
-        ]);
+            return response()->json([
+                'stats' => $stats,
+                'monthlyRegistrations' => $monthlyRegistrations,
+                'topWriters' => $topWriters,
+                'topCommenters' => $topCommenters,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error in UserController@stats: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'Terjadi kesalahan saat mengambil statistik users',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     /**
